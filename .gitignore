@@ -4,3 +4,6 @@
 # local preview / server junk
 *.log
 __pycache__/
+
+# wrangler dev local state
+.wrangler/

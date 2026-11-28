@@ -1,0 +1,9 @@
+{
+  "name": "jht3-com",
+  "compatibility_date": "2025-11-28",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
