@@ -28,7 +28,7 @@ works the same way on another port; the 404 page can be previewed directly at
 public/
   index.html          landing page
   styles.css          all styles (~3.5 KB)
-  img/headshot.jpg    real photo, once it exists (index.html uses a monogram until then)
+  img/headshot-400.jpg, headshot-800.jpg   headshot served via srcset
   404.html            not-found page
   robots.txt, sitemap.xml
   manifest.json, browserconfig.xml, favicons
