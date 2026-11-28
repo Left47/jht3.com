@@ -8,9 +8,14 @@ artifact and editing a file is the whole workflow.
 
 ## Deploy
 
-Cloudflare Pages builds nothing: it serves the committed `public/` directory
-from the production branch (`master`). A push is live in about 20 seconds.
-There is no CI config and no build command to maintain.
+The site is a Cloudflare Worker (`jht3-com`) with static assets — not Pages.
+Its config is `wrangler.jsonc`: assets only, no script entry, serving the
+committed `public/` directory. Unknown paths return `public/404.html` with a
+404 status (`not_found_handling: "404-page"`).
+
+Workers Builds is connected to this repo, so a push to `master` deploys. There
+is no build command and nothing to install. Keep `"name": "jht3-com"` in
+`wrangler.jsonc` unchanged, or Workers Builds will create a second Worker.
 
 ## Preview locally
 
@@ -18,20 +23,27 @@ There is no CI config and no build command to maintain.
 python3 -m http.server -d public 8000
 ```
 
-Then open <http://localhost:8000/>. `python3 -m http.server -d public 8080`
-works the same way on another port; the 404 page can be previewed directly at
+Then open <http://localhost:8000/>; the 404 page can be previewed directly at
 <http://localhost:8000/404.html>.
+
+To check the Worker's routing (404 handling, trailing slashes) exactly as
+deployed, run Wrangler without adding it to the repo:
+
+```sh
+npx wrangler@latest dev
+```
 
 ## Layout
 
 ```
 public/
   index.html          landing page
-  styles.css          all styles (~3.5 KB)
+  styles.css          all styles (~3.7 KB)
   img/headshot-400.jpg, headshot-800.jpg   headshot served via srcset
   404.html            not-found page
   robots.txt, sitemap.xml
   manifest.json, browserconfig.xml, favicons
+wrangler.jsonc        Cloudflare Worker static-assets config
 LICENSES.md           MIT notice for the ported hugo-goa CSS and theme assets
 ```
 

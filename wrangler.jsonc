@@ -1,0 +1,11 @@
+{
+  // Cloudflare Worker "jht3-com": static assets only, no script entry.
+  // The name must match the existing Worker or Workers Builds deploys a second one.
+  "name": "jht3-com",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
