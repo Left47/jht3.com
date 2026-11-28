@@ -1,3 +1,6 @@
-node_modules/*
-dist/*
+# macOS
 .DS_Store
+
+# local preview / server junk
+*.log
+__pycache__/
