@@ -5,6 +5,7 @@
   --text: #444;
   --intro: #6f6f6f;
   --muted: #bbb;
+  --error: #929292;
   --desc: #666;
   --link: #526d7a;
   --accent: #966;
@@ -21,6 +22,7 @@
     --text: #e9e9e9;
     --intro: #b8b8b8;
     --muted: #9a9a9a;
+    --error: #9a9a9a;
     --desc: #9a9a9a;
     --link: #8fb6c6;
     --accent: #d8a3b3;
@@ -185,7 +187,7 @@ img.avatar {
   font-size: 80px;
   font-weight: 400;
   line-height: 1.1;
-  color: var(--muted);
+  color: var(--error);
 }
 
 .error p {
